@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Analytics Dashboard</h2>
+
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+{% if stats %}
+<h4>Summary Statistics</h4>
+<div class="table-responsive mb-4">
+  {{ stats | safe }}
+</div>
+
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <h5>Plant Health Status Frequency</h5>
+    <img class="img-fluid border" src="data:image/png;base64,{{ condition_plot }}" alt="Health status frequency">
+  </div>
+  <div class="col-md-6 mb-3">
+    <h5>Soil Moisture Distribution</h5>
+    <img class="img-fluid border" src="data:image/png;base64,{{ moisture_hist }}" alt="Soil moisture histogram">
+  </div>
+</div>
+{% endif %}
+{% endblock %}

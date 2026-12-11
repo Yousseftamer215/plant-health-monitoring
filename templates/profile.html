@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Profile</h2>
+<div class="card">
+  <div class="card-body">
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Joined:</strong> {{ user.created_at }}</p>
+
+    <form method="post" action="/delete-account" onsubmit="return confirm('Delete account and all your predictions?');">
+      <button class="btn btn-danger" type="submit">Delete Account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

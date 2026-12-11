@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymongo
+passlib[bcrypt]
+python-dotenv
+pandas
+scikit-learn
+matplotlib
+jinja2
